@@ -1,0 +1,61 @@
+# Джерела для ранкової добірки «Накипіло».
+# Щоб додати джерело, скопіюйте схожий рядок і змініть назву та адресу.
+# kind: rss — RSS-стрічка; list — сторінка зі списком новин; telegram — публічний канал (лише назва після t.me/)
+# filter: true — брати лише матеріали про Харків і область (для загальнонаціональних джерел)
+# pattern — частина адреси, за якою на сторінці-списку відрізняємо статті від інших посилань
+
+keywords: [Харків, Харківщин, Харкові, Kharkiv, Kharkov, Ізюм, "Куп.янськ", Kupiansk, Чугуїв, Лозов, Балакл, Богодухів, Берестин, Краснограді, Красноград, Золочів, Вовчанськ, Дергач, Мереф, Люботин, Зміїв, Златопол, Златопіл, Валк, Барвінков, Борова, Шевченкове, Великий Бурлук, Великобурлуц, Козача Лопань, Козачої Лопані, Слобожанськ, Печеніг, Нова Водолага, Нововодолаз, Близнюк, Сахновщин, Кегичів, Оскіл, Дворічн, Слатин, Циркун, Безлюдів]
+
+sources:
+  # --- Влада й органи ---
+  - {group: Влада, name: "Харківська ОВА", kind: list, url: "https://kharkivoda.gov.ua/news", pattern: "/news/\\d+$"}
+  - {group: Влада, name: "Харківська ОВА (Telegram)", kind: telegram, channel: kharkivoda}
+  - {group: Влада, name: "Олег Синєгубов (Telegram)", kind: telegram, channel: synegubov}
+  - {group: Влада, name: "Верховна Рада (Telegram)", kind: telegram, channel: verkhovnaradaukrainy, filter: true}
+  - {group: Влада, name: "Кабмін", kind: list, url: "https://www.kmu.gov.ua/news", pattern: "/news/", filter: true}
+  - {group: Влада, name: "Держаудитслужба", kind: list, url: "https://dasu.gov.ua/", pattern: "/news/|/ua/news", filter: true}
+  - {group: Влада, name: "Рахункова палата", kind: list, url: "https://rp.gov.ua/", pattern: "/news/|/PressCenter/", filter: true}
+  - {group: Правосуддя, name: "ВАКС", kind: list, url: "https://hcac.court.gov.ua/", pattern: "/press/news/", filter: true}
+  # Підтвердіть назви офіційних каналів і приберіть «#» на початку рядка:
+  # - {group: Влада, name: "Харківська міськрада (Telegram)", kind: telegram, channel: НАЗВА}
+  # - {group: Влада, name: "Ігор Терехов (Telegram)", kind: telegram, channel: НАЗВА}
+  # - {group: Правосуддя, name: "Харківська обласна прокуратура (Telegram)", kind: telegram, channel: НАЗВА}
+  # - {group: Правосуддя, name: "Поліція Харківщини (Telegram)", kind: telegram, channel: НАЗВА}
+
+  # --- Харківські медіа ---
+  - {group: Медіа Харків, name: "Суспільне Харків", kind: list, url: "https://suspilne.media/kharkiv/latest/", pattern: "/kharkiv/\\d+-"}
+  - {group: Медіа Харків, name: "Суспільне Харків (Telegram)", kind: telegram, channel: suspilne_kharkiv}
+  - {group: Медіа Харків, name: "Objectiv", kind: rss, url: "https://www.objectiv.tv/uk/feed/"}
+  - {group: Медіа Харків, name: "Status Quo", kind: list, url: "https://www.sq.com.ua/ukr/", pattern: "/ukr/(novini|korisno_znati|statti|blogi)/\\d\\d\\.\\d\\d\\.\\d{4}/"}
+  - {group: Медіа Харків, name: "Люк — новини", kind: list, url: "https://lyuk.media/news/", pattern: "lyuk\\.media/(news|city|people)/[a-z0-9-]+/?$"}
+  - {group: Медіа Харків, name: "Думка", kind: list, url: "https://dumka.media/", pattern: "dumka\\.media/.+/.+"}
+  - {group: Медіа Харків, name: "Gwara Media", kind: list, url: "https://gwaramedia.com/", pattern: "gwaramedia\\.com/[a-z0-9-]{15,}/?$"}
+  - {group: Медіа Харків, name: "Накипіло (для позначок ✅)", kind: rss, url: "https://nakypilo.ua/feed/"}
+
+  # --- Загальнонаціональні медіа (лише про Харківщину) ---
+  - {group: Медіа Україна, name: "Укрінформ — Харківщина", kind: rss, url: "https://www.ukrinform.ua/rss/tag-harkivsina"}
+  - {group: Медіа Україна, name: "Українська правда", kind: list, url: "https://www.pravda.com.ua/news/", pattern: "/news/\\d{4}/\\d\\d/\\d\\d/\\d+", filter: true, title_filter: true}
+  - {group: Медіа Україна, name: "hromadske", kind: list, url: "https://hromadske.ua/", pattern: "hromadske\\.ua/.+/\\d+-", filter: true, title_filter: true}
+  - {group: Медіа Україна, name: "ZN.UA", kind: rss, url: "https://zn.ua/ukr/rss/full/", filter: true}
+  - {group: Медіа Україна, name: "NV", kind: rss, url: "https://nv.ua/ukr/rss/all.xml", filter: true}
+  - {group: Медіа Україна, name: "Слово і Діло", kind: rss, url: "https://www.slovoidilo.ua/rss.xml", filter: true}
+  - {group: Медіа Україна, name: "Бабель", kind: list, url: "https://babel.ua/", pattern: "babel\\.ua/news/\\d+", filter: true, title_filter: true}
+  - {group: Розслідування, name: "Слідство.Інфо", kind: rss, url: "https://www.slidstvo.info/feed/", filter: true}
+  - {group: Розслідування, name: "Bihus.Info", kind: list, url: "https://bihus.info/", pattern: "bihus\\.info/.{20,}", filter: true}
+
+  # --- Світові медіа ---
+  - {group: Світ, name: "Kyiv Independent", kind: rss, url: "https://kyivindependent.com/news-archive/rss/", filter: true}
+  - {group: Світ, name: "The Guardian — Ukraine", kind: rss, url: "https://www.theguardian.com/world/ukraine/rss", filter: true}
+  - {group: Світ, name: "BBC News Україна", kind: list, url: "https://www.bbc.com/ukrainian", pattern: "/ukrainian/articles/", filter: true, title_filter: true}
+  - {group: Світ, name: "DW українською", kind: list, url: "https://www.dw.com/uk/", pattern: "/uk/.+/a-\\d+", filter: true, title_filter: true}
+  - {group: Світ, name: "GDELT (світові медіа про Харків)", kind: gdelt, query: "(Kharkiv OR Kharkov OR Izium OR Kupiansk)"}
+
+  # --- Фактчекінг ---
+  - {group: Фактчек, name: "StopFake", kind: rss, url: "https://www.stopfake.org/uk/feed/", filter: true}
+  - {group: Фактчек, name: "Детектор медіа", kind: rss, url: "https://detector.media/rss/", filter: true}
+  - {group: Фактчек, name: "VoxCheck", kind: list, url: "https://voxukraine.org/voxcheck", pattern: "voxukraine\\.org/.{20,}", filter: true}
+
+  # --- Події й спорт ---
+  - {group: Події, name: "Люк — афіша", kind: list, url: "https://lyuk.media/lyuk-announcements/", pattern: "/announcements/[a-z0-9-]+/?$", keep_days: 14}
+  - {group: Події, name: "Харківська філармонія", kind: rss, url: "https://filarmonia.kh.ua/feed/", keep_days: 14}
+  - {group: Спорт, name: "УПЛ", kind: rss, url: "https://upl.ua/ua/rss", filter: true}
