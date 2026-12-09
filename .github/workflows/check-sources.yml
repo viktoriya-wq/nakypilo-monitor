@@ -1,0 +1,189 @@
+# Тестова перевірка: які джерела для ранкової добірки «Накипіло»
+# відкриваються з серверів GitHub. Нічого не змінює на сайтах:
+# по одному звичайному запиту на сторінку, з підписом редакції.
+name: Перевірка джерел
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Встановити бібліотеки
+        run: pip install requests beautifulsoup4
+
+      - name: Перевірити джерела
+        run: |
+          mkdir -p results
+          python - <<'PY'
+          import json, re, time, urllib.robotparser
+          from datetime import datetime, timezone
+          from urllib.parse import urlparse
+          import requests
+          from bs4 import BeautifulSoup
+
+          UA = "NakypiloDigestBot/0.1 (newsroom monitoring; nakypilo.ua)"
+          H = {"User-Agent": UA, "Accept-Language": "uk,en;q=0.8"}
+
+          # (група, назва, адреса)
+          S = [
+            # Офіційні органи
+            ("Влада", "Харківська міськрада — новини", "https://city.kharkiv.ua/news"),
+            ("Влада", "Харківська ОВА — новини", "https://kharkivoda.gov.ua/news"),
+            ("Влада", "Харківська облрада", "https://www.oblrada.kharkov.ua/"),
+            ("Влада", "Верховна Рада", "https://www.rada.gov.ua/"),
+            ("Влада", "Рада: відкриті дані", "https://data.rada.gov.ua/"),
+            ("Влада", "Кабмін", "https://www.kmu.gov.ua/news"),
+            ("Влада", "Рахункова палата", "https://rp.gov.ua/"),
+            ("Влада", "Держаудитслужба", "https://dasu.gov.ua/"),
+            ("Правосуддя", "Харківська обласна прокуратура", "https://khar.gp.gov.ua/ua/news.html"),
+            ("Правосуддя", "Офіс Генпрокурора", "https://gp.gov.ua/"),
+            ("Правосуддя", "ДБР", "https://dbr.gov.ua/news"),
+            ("Правосуддя", "НАБУ", "https://nabu.gov.ua/news/"),
+            ("Правосуддя", "ВАКС", "https://hcac.court.gov.ua/"),
+            ("Правосуддя", "Реєстр судових рішень", "https://reyestr.court.gov.ua/"),
+            ("Правосуддя", "Поліція Харківщини", "https://hk.npu.gov.ua/"),
+            ("Гроші", "Prozorro API", "https://public-api.prozorro.gov.ua/api/2.5/tenders?limit=5"),
+            ("Гроші", "Prozorro сайт", "https://prozorro.gov.ua/"),
+            ("Гроші", "Prozorro.Продажі", "https://prozorro.sale/"),
+            ("Гроші", "DREAM", "https://dream.gov.ua/"),
+            ("Гроші", "НАЗК: декларації (API)", "https://public-api.nazk.gov.ua/v2/documents/list?query=%D0%A5%D0%B0%D1%80%D0%BA%D1%96%D0%B2"),
+            # Харківські медіа
+            ("Медіа Харків", "Суспільне Харків", "https://suspilne.media/kharkiv/latest/"),
+            ("Медіа Харків", "Objectiv", "https://www.objectiv.tv/uk/objectively/"),
+            ("Медіа Харків", "Status Quo", "https://www.sq.com.ua/ukr/"),
+            ("Медіа Харків", "Люк", "https://lyuk.media/"),
+            ("Медіа Харків", "Думка", "https://dumka.media/"),
+            ("Медіа Харків", "Gwara Media", "https://gwaramedia.com/"),
+            ("Медіа Харків", "KHARKIV Today", "https://kharkivtoday.com.ua/"),
+            ("Медіа Харків", "Накипіло (для позначок ✅)", "https://nakypilo.ua/novyny/"),
+            # Загальнонаціональні медіа
+            ("Медіа Україна", "Українська правда", "https://www.pravda.com.ua/"),
+            ("Медіа Україна", "hromadske", "https://hromadske.ua/"),
+            ("Медіа Україна", "Укрінформ — Харківщина", "https://www.ukrinform.ua/tag-harkivsina"),
+            ("Медіа Україна", "ZN.UA", "https://zn.ua/"),
+            ("Медіа Україна", "Ліга", "https://www.liga.net/"),
+            ("Медіа Україна", "Бабель", "https://babel.ua/"),
+            ("Медіа Україна", "NV", "https://nv.ua/"),
+            ("Медіа Україна", "Слово і Діло", "https://www.slovoidilo.ua/"),
+            ("Медіа Україна", "Слідство.Інфо", "https://www.slidstvo.info/"),
+            ("Медіа Україна", "Bihus.Info", "https://bihus.info/"),
+            ("Медіа Україна", "Радіо Свобода (Схеми)", "https://www.radiosvoboda.org/"),
+            # Світові медіа
+            ("Світ", "Kyiv Independent", "https://kyivindependent.com/"),
+            ("Світ", "BBC News Україна", "https://www.bbc.com/ukrainian"),
+            ("Світ", "The Guardian — Ukraine", "https://www.theguardian.com/world/ukraine"),
+            ("Світ", "AP — Ukraine", "https://apnews.com/hub/russia-ukraine"),
+            ("Світ", "Reuters — Ukraine", "https://www.reuters.com/world/europe/"),
+            ("Світ", "DW українською", "https://www.dw.com/uk/"),
+            ("Світ", "Google News RSS «Харків»", "https://news.google.com/rss/search?q=%D0%A5%D0%B0%D1%80%D0%BA%D1%96%D0%B2&hl=uk&gl=UA&ceid=UA:uk"),
+            ("Світ", "Google News RSS «Kharkiv»", "https://news.google.com/rss/search?q=Kharkiv&hl=en&gl=US&ceid=US:en"),
+            ("Світ", "GDELT API", "https://api.gdeltproject.org/api/v2/doc/doc?query=Kharkiv&mode=artlist&maxrecords=5&format=json&timespan=1d"),
+            ("Світ", "ReliefWeb (ООН)", "https://api.reliefweb.int/v1/reports?appname=nakypilo&query[value]=Kharkiv&limit=5"),
+            # Дезінформація
+            ("Фактчек", "StopFake", "https://www.stopfake.org/uk/"),
+            ("Фактчек", "VoxCheck", "https://voxukraine.org/voxcheck"),
+            ("Фактчек", "Детектор медіа", "https://detector.media/"),
+            ("Фактчек", "Центр протидії дезінформації", "https://cpd.gov.ua/"),
+            # Telegram (публічні сторінки каналів)
+            ("Telegram", "Олег Синєгубов (ОВА)", "https://t.me/s/synegubov"),
+            # Події й спорт
+            ("Події", "Театр «Березіль»", "https://berezil.ua/"),
+            ("Події", "Оперний театр (ХНАТОБ)", "https://hatob.com.ua/"),
+            ("Події", "Харківська філармонія", "https://filarmonia.kh.ua/"),
+            ("Події", "Karabas — Харків", "https://kharkiv.karabas.com/"),
+            ("Події", "Concert.ua — Харків", "https://concert.ua/uk/catalog/kharkiv"),
+            ("Спорт", "УПЛ", "https://upl.ua/"),
+          ]
+
+          rp_cache = {}
+          def robots_ok(url):
+              p = urlparse(url); base = f"{p.scheme}://{p.netloc}"
+              if base not in rp_cache:
+                  rp = urllib.robotparser.RobotFileParser()
+                  try:
+                      r = requests.get(base + "/robots.txt", headers=H, timeout=15)
+                      rp.parse(r.text.splitlines() if r.status_code == 200 else [])
+                  except Exception:
+                      rp.parse([])
+                  rp_cache[base] = rp
+              try:
+                  return rp_cache[base].can_fetch(UA, url)
+              except Exception:
+                  return None
+
+          rows = []
+          for group, name, url in S:
+              row = {"group": group, "name": name, "url": url}
+              t0 = time.time()
+              try:
+                  r = requests.get(url, headers=H, timeout=25, allow_redirects=True)
+                  txt = r.text or ""
+                  row.update(status=r.status_code, final_url=r.url, kb=round(len(r.content)/1024),
+                             seconds=round(time.time()-t0, 1))
+                  low = txt[:20000].lower()
+                  blocked = ("just a moment" in low or "cf-chl" in low or "attention required" in low
+                             or "access denied" in low or "you have been blocked" in low)
+                  row["blocked_page"] = blocked
+                  ctype = r.headers.get("content-type", "")
+                  if "json" in ctype:
+                      try:
+                          j = r.json(); row["note"] = "JSON ok"
+                      except Exception:
+                          row["note"] = "JSON не розібрався"
+                  elif "xml" in ctype or txt.lstrip().startswith("<?xml"):
+                      row["note"] = f"RSS/XML, записів: {txt.count('<item')}"
+                  else:
+                      soup = BeautifulSoup(txt, "html.parser")
+                      row["title"] = (soup.title.string or "").strip()[:90] if soup.title else ""
+                      feeds = [l.get("href") for l in soup.find_all("link", rel="alternate")
+                               if "rss" in (l.get("type") or "") or "atom" in (l.get("type") or "")]
+                      row["rss"] = list(dict.fromkeys(feeds))[:3]
+                      tg = sorted({a.get("href").split("?")[0] for a in soup.find_all("a", href=True)
+                                   if re.match(r"https?://(t\.me|telegram\.me)/[A-Za-z0-9_+]+/?$", a.get("href").split("?")[0])})
+                      row["telegram_links"] = tg[:6]
+                      if "t.me/s/" in url:
+                          times = [t.get("datetime") for t in soup.find_all("time") if t.get("datetime")]
+                          row["note"] = f"останній пост: {times[-1] if times else 'не знайдено'}"
+                  row["ok"] = r.status_code == 200 and not blocked
+              except Exception as e:
+                  row.update(ok=False, error=type(e).__name__ + ": " + str(e)[:120],
+                             seconds=round(time.time()-t0, 1))
+              row["robots_allows"] = robots_ok(url)
+              rows.append(row)
+              time.sleep(1)
+
+          now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+          json.dump({"checked_at": now, "results": rows}, open("results/check.json", "w"), ensure_ascii=False, indent=1)
+          ok = sum(r.get("ok") for r in rows)
+          L = [f"# Перевірка джерел з GitHub — {now}", "", f"Відкрилося: **{ok} з {len(rows)}**", "",
+               "| Група | Джерело | Результат | Деталі | RSS | Telegram на сайті |", "|---|---|---|---|---|---|"]
+          for r in rows:
+              res = "✅" if r.get("ok") else "❌"
+              det = r.get("error") or f"HTTP {r.get('status')}" + (", сторінка блокування" if r.get("blocked_page") else "")
+              if r.get("note"): det += f"; {r['note']}"
+              if r.get("robots_allows") is False: det += "; robots.txt забороняє"
+              L.append(f"| {r['group']} | [{r['name']}]({r['url']}) | {res} | {det} | "
+                       f"{'<br>'.join(r.get('rss') or [])} | {'<br>'.join(r.get('telegram_links') or [])} |")
+          open("results/check.md", "w").write("\n".join(L) + "\n")
+          print("\n".join(L[:4]))
+          PY
+
+      - name: Зберегти результат у репозиторій
+        run: |
+          git config user.name "nakypilo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results
+          git commit -m "Перевірка джерел $(date -u +%F)" || echo "Без змін"
+          git push
