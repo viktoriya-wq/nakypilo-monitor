@@ -37,7 +37,7 @@ jobs:
           done
 
       - name: Зібрати джерела
-        run: python collector/collect.py prev out
+            run: python collect.py prev out
 
       - name: Опублікувати в гілку data
         run: |
