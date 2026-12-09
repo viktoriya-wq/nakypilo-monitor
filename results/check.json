@@ -1,0 +1,967 @@
+{
+ "checked_at": "2026-12-09 17:28 UTC",
+ "results": [
+  {
+   "group": "Влада",
+   "name": "Харківська міськрада — новини",
+   "url": "https://city.kharkiv.ua/news",
+   "status": 403,
+   "final_url": "https://city.kharkiv.ua/news",
+   "kb": 4,
+   "seconds": 0.2,
+   "blocked_page": true,
+   "title": "Attention Required! | Cloudflare",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": true
+  },
+  {
+   "group": "Влада",
+   "name": "Харківська ОВА — новини",
+   "url": "https://kharkivoda.gov.ua/news",
+   "status": 200,
+   "final_url": "https://kharkivoda.gov.ua/news",
+   "kb": 98,
+   "seconds": 0.9,
+   "blocked_page": false,
+   "title": "Новини",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/kharkivoda"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Влада",
+   "name": "Харківська облрада",
+   "url": "https://www.oblrada.kharkov.ua/",
+   "status": 403,
+   "final_url": "https://www.oblrada.kharkov.ua/",
+   "kb": 4,
+   "seconds": 0.3,
+   "blocked_page": true,
+   "title": "Attention Required! | Cloudflare",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": true
+  },
+  {
+   "group": "Влада",
+   "name": "Верховна Рада",
+   "url": "https://www.rada.gov.ua/",
+   "status": 200,
+   "final_url": "https://www.rada.gov.ua/",
+   "kb": 268,
+   "seconds": 1.1,
+   "blocked_page": false,
+   "title": "Офіційний портал Верховної Ради України",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/verkhovnaradaukrainy"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Влада",
+   "name": "Рада: відкриті дані",
+   "url": "https://data.rada.gov.ua/",
+   "status": 200,
+   "final_url": "https://data.rada.gov.ua/",
+   "kb": 0,
+   "seconds": 1.2,
+   "blocked_page": false,
+   "title": "",
+   "rss": [],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": false
+  },
+  {
+   "group": "Влада",
+   "name": "Кабмін",
+   "url": "https://www.kmu.gov.ua/news",
+   "status": 200,
+   "final_url": "https://www.kmu.gov.ua/timeline?&type=posts",
+   "kb": 244,
+   "seconds": 2.3,
+   "blocked_page": false,
+   "title": "Таймлайн | Кабінет Міністрів України",
+   "rss": [],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Влада",
+   "name": "Рахункова палата",
+   "url": "https://rp.gov.ua/",
+   "status": 200,
+   "final_url": "https://rp.gov.ua/",
+   "kb": 58,
+   "seconds": 1.0,
+   "blocked_page": false,
+   "title": "Головна | Рахункова Палата України",
+   "rss": [],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Влада",
+   "name": "Держаудитслужба",
+   "url": "https://dasu.gov.ua/",
+   "status": 200,
+   "final_url": "https://dasu.gov.ua/",
+   "kb": 0,
+   "seconds": 1.0,
+   "blocked_page": false,
+   "title": "",
+   "rss": [],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Правосуддя",
+   "name": "Харківська обласна прокуратура",
+   "url": "https://khar.gp.gov.ua/ua/news.html",
+   "status": 403,
+   "final_url": "https://khar.gp.gov.ua/ua/news.html",
+   "kb": 6,
+   "seconds": 0.2,
+   "blocked_page": true,
+   "title": "Attention Required! | Cloudflare",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": true
+  },
+  {
+   "group": "Правосуддя",
+   "name": "Офіс Генпрокурора",
+   "url": "https://gp.gov.ua/",
+   "status": 403,
+   "final_url": "https://gp.gov.ua/",
+   "kb": 6,
+   "seconds": 0.2,
+   "blocked_page": true,
+   "title": "Attention Required! | Cloudflare",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": true
+  },
+  {
+   "group": "Правосуддя",
+   "name": "ДБР",
+   "url": "https://dbr.gov.ua/news",
+   "ok": false,
+   "error": "SSLError: HTTPSConnectionPool(host='dbr.gov.ua', port=443): Max retries exceeded with url: /news (Caused by SSLError(SSLCertVerifi",
+   "seconds": 0.6,
+   "robots_allows": true
+  },
+  {
+   "group": "Правосуддя",
+   "name": "НАБУ",
+   "url": "https://nabu.gov.ua/news/",
+   "status": 403,
+   "final_url": "https://nabu.gov.ua/news/",
+   "kb": 0,
+   "seconds": 0.6,
+   "blocked_page": true,
+   "title": "Access Denied",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": true
+  },
+  {
+   "group": "Правосуддя",
+   "name": "ВАКС",
+   "url": "https://hcac.court.gov.ua/",
+   "status": 200,
+   "final_url": "https://hcac.court.gov.ua/hcac/",
+   "kb": 63,
+   "seconds": 1.3,
+   "blocked_page": false,
+   "title": "Вищий антикорупційний суд",
+   "rss": [],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Правосуддя",
+   "name": "Реєстр судових рішень",
+   "url": "https://reyestr.court.gov.ua/",
+   "status": 200,
+   "final_url": "https://reyestr.court.gov.ua/",
+   "kb": 48,
+   "seconds": 0.8,
+   "blocked_page": false,
+   "title": "Єдиний державний реєстр судових рішень",
+   "rss": [],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Правосуддя",
+   "name": "Поліція Харківщини",
+   "url": "https://hk.npu.gov.ua/",
+   "status": 403,
+   "final_url": "https://hk.npu.gov.ua/",
+   "kb": 5,
+   "seconds": 0.1,
+   "blocked_page": true,
+   "title": "Just a moment...",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": true
+  },
+  {
+   "group": "Гроші",
+   "name": "Prozorro API",
+   "url": "https://public-api.prozorro.gov.ua/api/2.5/tenders?limit=5",
+   "status": 200,
+   "final_url": "https://public-api.prozorro.gov.ua/api/2.5/tenders?limit=5",
+   "kb": 1,
+   "seconds": 0.6,
+   "blocked_page": false,
+   "note": "JSON ok",
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Гроші",
+   "name": "Prozorro сайт",
+   "url": "https://prozorro.gov.ua/",
+   "status": 200,
+   "final_url": "https://prozorro.gov.ua/",
+   "kb": 1,
+   "seconds": 0.5,
+   "blocked_page": false,
+   "title": "ÐÑÐ±Ð»ÑÑÐ½Ñ Ð·Ð°ÐºÑÐ¿ÑÐ²Ð»Ñ Ð£ÐºÑÐ°ÑÐ½Ð¸ | Prozorro",
+   "rss": [],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Гроші",
+   "name": "Prozorro.Продажі",
+   "url": "https://prozorro.sale/",
+   "status": 200,
+   "final_url": "https://prozorro.sale/",
+   "kb": 907,
+   "seconds": 1.3,
+   "blocked_page": false,
+   "title": "Prozorro.Sale - електронна торгова система",
+   "rss": [],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Гроші",
+   "name": "DREAM",
+   "url": "https://dream.gov.ua/",
+   "status": 200,
+   "final_url": "https://dream.gov.ua/ua",
+   "kb": 883,
+   "seconds": 1.5,
+   "blocked_page": false,
+   "title": "",
+   "rss": [],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Гроші",
+   "name": "НАЗК: декларації (API)",
+   "url": "https://public-api.nazk.gov.ua/v2/documents/list?query=%D0%A5%D0%B0%D1%80%D0%BA%D1%96%D0%B2",
+   "status": 403,
+   "final_url": "https://public-api.nazk.gov.ua/v2/documents/list?query=%D0%A5%D0%B0%D1%80%D0%BA%D1%96%D0%B2",
+   "kb": 0,
+   "seconds": 1.0,
+   "blocked_page": false,
+   "title": "403 Forbidden",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Харків",
+   "name": "Суспільне Харків",
+   "url": "https://suspilne.media/kharkiv/latest/",
+   "status": 200,
+   "final_url": "https://suspilne.media/kharkiv/latest/",
+   "kb": 74,
+   "seconds": 0.9,
+   "blocked_page": false,
+   "title": "Усі новини Харкова та Харківської області від редакції Суспільне | Харків",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/suspilne_kharkiv"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Харків",
+   "name": "Objectiv",
+   "url": "https://www.objectiv.tv/uk/objectively/",
+   "status": 200,
+   "final_url": "https://www.objectiv.tv/uk/objectively/",
+   "kb": 140,
+   "seconds": 0.9,
+   "blocked_page": false,
+   "title": "Об’єктивно | 09.12.2026 | OBJECTIV.TV",
+   "rss": [
+    "https://www.objectiv.tv/uk/feed/gn",
+    "https://www.objectiv.tv/uk/feed/",
+    "https://www.objectiv.tv/uk/feed/atom"
+   ],
+   "telegram_links": [
+    "https://t.me/objectivtv",
+    "https://t.me/objectivtv_bot"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Харків",
+   "name": "Status Quo",
+   "url": "https://www.sq.com.ua/ukr/",
+   "status": 200,
+   "final_url": "https://www.sq.com.ua/ukr/",
+   "kb": 228,
+   "seconds": 0.6,
+   "blocked_page": false,
+   "title": "Status Quo | Новини Харкова. Останні новини Харкова. Головні новини Харкова",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/sq_news"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Харків",
+   "name": "Люк",
+   "url": "https://lyuk.media/",
+   "status": 200,
+   "final_url": "https://lyuk.media/",
+   "kb": 112,
+   "seconds": 1.5,
+   "blocked_page": false,
+   "title": "Головна | «Люк» — онлайн-медіа про Харків",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/lyukmedia"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Харків",
+   "name": "Думка",
+   "url": "https://dumka.media/",
+   "status": 200,
+   "final_url": "https://dumka.media/",
+   "kb": 150,
+   "seconds": 0.8,
+   "blocked_page": false,
+   "title": "Думка — Новини Харкова та Харківської області онлайн",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/dumka_media"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Харків",
+   "name": "Gwara Media",
+   "url": "https://gwaramedia.com/",
+   "status": 200,
+   "final_url": "https://gwaramedia.com/",
+   "kb": 668,
+   "seconds": 1.8,
+   "blocked_page": false,
+   "title": "Ґвара Медіа: новини Харкова від незалежної медіаплатформи",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/gwara_reporter_bot",
+    "https://t.me/gwaramedia"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Харків",
+   "name": "KHARKIV Today",
+   "url": "https://kharkivtoday.com.ua/",
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='kharkivtoday.com.ua', port=443): Max retries exceeded with url: / (Caused by NameResolutionErr",
+   "seconds": 0.1,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Харків",
+   "name": "Накипіло (для позначок ✅)",
+   "url": "https://nakypilo.ua/novyny/",
+   "status": 200,
+   "final_url": "https://nakypilo.ua/novyny/",
+   "kb": 163,
+   "seconds": 0.8,
+   "blocked_page": false,
+   "title": "Новини",
+   "rss": [
+    "https://nakypilo.ua/feed/",
+    "https://nakypilo.ua/comments/feed/"
+   ],
+   "telegram_links": [
+    "https://t.me/nakipelovo"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "Українська правда",
+   "url": "https://www.pravda.com.ua/",
+   "status": 200,
+   "final_url": "https://www.pravda.com.ua/",
+   "kb": 266,
+   "seconds": 0.3,
+   "blocked_page": false,
+   "title": "Українська правда - новини онлайн про Україну",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/ukrpravda_news"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "hromadske",
+   "url": "https://hromadske.ua/",
+   "status": 200,
+   "final_url": "https://hromadske.ua/",
+   "kb": 221,
+   "seconds": 1.1,
+   "blocked_page": false,
+   "title": "hromadske - Останні новини дня, всі надзвичайні новини в Україні читайтe на hromadske",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/hromadske_ua"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "Укрінформ — Харківщина",
+   "url": "https://www.ukrinform.ua/tag-harkivsina",
+   "status": 200,
+   "final_url": "https://www.ukrinform.ua/tag-harkivsina",
+   "kb": 99,
+   "seconds": 1.4,
+   "blocked_page": false,
+   "title": "Харківщина",
+   "rss": [
+    "https://www.ukrinform.ua/rss/tag-harkivsina"
+   ],
+   "telegram_links": [
+    "https://telegram.me/ukrinform_news"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "ZN.UA",
+   "url": "https://zn.ua/",
+   "status": 200,
+   "final_url": "https://zn.ua/",
+   "kb": 261,
+   "seconds": 0.7,
+   "blocked_page": false,
+   "title": "Останні новини України й світу. Лише достовірні новини політики, економіки, світу, культур",
+   "rss": [
+    "https://zn.ua/ukr/rss/full/"
+   ],
+   "telegram_links": [
+    "https://t.me/+Com2psZGMHA0MTMy"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "Ліга",
+   "url": "https://www.liga.net/",
+   "status": 403,
+   "final_url": "https://www.liga.net/",
+   "kb": 6,
+   "seconds": 0.1,
+   "blocked_page": true,
+   "title": "Attention Required! | Cloudflare",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "Бабель",
+   "url": "https://babel.ua/",
+   "status": 200,
+   "final_url": "https://babel.ua/",
+   "kb": 137,
+   "seconds": 0.9,
+   "blocked_page": false,
+   "title": "Бабель | Розповідаємо про політику, культуру і суспільство в Україні. Останні новини детал",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/babel"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "NV",
+   "url": "https://nv.ua/",
+   "status": 200,
+   "final_url": "https://nv.ua/",
+   "kb": 309,
+   "seconds": 0.5,
+   "blocked_page": false,
+   "title": "Новини України та світу. Головні та останні новини — NV",
+   "rss": [
+    "https://nv.ua/ukr/rss/all.xml"
+   ],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "Слово і Діло",
+   "url": "https://www.slovoidilo.ua/",
+   "status": 200,
+   "final_url": "https://www.slovoidilo.ua/",
+   "kb": 130,
+   "seconds": 0.7,
+   "blocked_page": false,
+   "title": "Слово і Діло — головний сайт про політиків",
+   "rss": [
+    "/rss.xml"
+   ],
+   "telegram_links": [
+    "http://t.me/slovo_i_dilo",
+    "https://t.me/pics_maps",
+    "https://t.me/slovo_i_dilo"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "Слідство.Інфо",
+   "url": "https://www.slidstvo.info/",
+   "status": 200,
+   "final_url": "https://www.slidstvo.info/",
+   "kb": 186,
+   "seconds": 1.5,
+   "blocked_page": false,
+   "title": "Слідство.Інфо",
+   "rss": [
+    "https://www.slidstvo.info/feed/",
+    "https://www.slidstvo.info/comments/feed/"
+   ],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "Bihus.Info",
+   "url": "https://bihus.info/",
+   "status": 200,
+   "final_url": "https://bihus.info/",
+   "kb": 92,
+   "seconds": 0.3,
+   "blocked_page": false,
+   "title": "Bihus.Info — антикорупційні журналістські розслідування",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/bihusinfo"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Медіа Україна",
+   "name": "Радіо Свобода (Схеми)",
+   "url": "https://www.radiosvoboda.org/",
+   "status": 200,
+   "final_url": "https://www.radiosvoboda.org/",
+   "kb": 138,
+   "seconds": 0.2,
+   "blocked_page": false,
+   "title": "Радіо Свобода Україна – новини, ексклюзиви і перевірені факти",
+   "rss": [
+    "/api/"
+   ],
+   "telegram_links": [
+    "https://telegram.me/svoboda_radio"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Світ",
+   "name": "Kyiv Independent",
+   "url": "https://kyivindependent.com/",
+   "status": 200,
+   "final_url": "https://kyivindependent.com/",
+   "kb": 387,
+   "seconds": 0.5,
+   "blocked_page": false,
+   "title": "The Kyiv Independent — News from Ukraine, Eastern Europe",
+   "rss": [
+    "https://kyivindependent.com/news-archive/rss/"
+   ],
+   "telegram_links": [
+    "https://t.me/KyivIndependent_official"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Світ",
+   "name": "BBC News Україна",
+   "url": "https://www.bbc.com/ukrainian",
+   "status": 200,
+   "final_url": "https://www.bbc.com/ukrainian",
+   "kb": 493,
+   "seconds": 0.2,
+   "blocked_page": false,
+   "title": "Новини - BBC News Україна",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/bbcukrainian"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Світ",
+   "name": "The Guardian — Ukraine",
+   "url": "https://www.theguardian.com/world/ukraine",
+   "status": 200,
+   "final_url": "https://www.theguardian.com/world/ukraine",
+   "kb": 431,
+   "seconds": 0.3,
+   "blocked_page": false,
+   "title": "Ukraine | The Guardian",
+   "rss": [
+    "https://www.theguardian.com/world/ukraine/rss"
+   ],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Світ",
+   "name": "AP — Ukraine",
+   "url": "https://apnews.com/hub/russia-ukraine",
+   "status": 403,
+   "final_url": "https://apnews.com/hub/russia-ukraine",
+   "kb": 5,
+   "seconds": 0.1,
+   "blocked_page": true,
+   "title": "Just a moment...",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": true
+  },
+  {
+   "group": "Світ",
+   "name": "Reuters — Ukraine",
+   "url": "https://www.reuters.com/world/europe/",
+   "status": 401,
+   "final_url": "https://www.reuters.com/world/europe/",
+   "kb": 1,
+   "seconds": 0.2,
+   "blocked_page": false,
+   "title": "reuters.com",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": false
+  },
+  {
+   "group": "Світ",
+   "name": "DW українською",
+   "url": "https://www.dw.com/uk/",
+   "status": 200,
+   "final_url": "https://www.dw.com/uk/%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%B0/s-9874",
+   "kb": 335,
+   "seconds": 0.8,
+   "blocked_page": false,
+   "title": "Новини й аналітика про Німеччину, Україну, Європу та світ",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/dw_ukraina"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Світ",
+   "name": "Google News RSS «Харків»",
+   "url": "https://news.google.com/rss/search?q=%D0%A5%D0%B0%D1%80%D0%BA%D1%96%D0%B2&hl=uk&gl=UA&ceid=UA:uk",
+   "status": 200,
+   "final_url": "https://news.google.com/rss/search?q=%D0%A5%D0%B0%D1%80%D0%BA%D1%96%D0%B2&hl=uk&gl=UA&ceid=UA:uk",
+   "kb": 213,
+   "seconds": 0.7,
+   "blocked_page": false,
+   "note": "RSS/XML, записів: 109",
+   "ok": true,
+   "robots_allows": false
+  },
+  {
+   "group": "Світ",
+   "name": "Google News RSS «Kharkiv»",
+   "url": "https://news.google.com/rss/search?q=Kharkiv&hl=en&gl=US&ceid=US:en",
+   "status": 429,
+   "final_url": "https://news.google.com/rss/search?q=Kharkiv&hl=en-US&gl=US&ceid=US:en",
+   "kb": 1,
+   "seconds": 0.4,
+   "blocked_page": false,
+   "title": "Sorry...",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": false
+  },
+  {
+   "group": "Світ",
+   "name": "GDELT API",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Kharkiv&mode=artlist&maxrecords=5&format=json&timespan=1d",
+   "status": 200,
+   "final_url": "https://api.gdeltproject.org/api/v2/doc/doc?query=Kharkiv&mode=artlist&maxrecords=5&format=json&timespan=1d",
+   "kb": 1,
+   "seconds": 13.7,
+   "blocked_page": false,
+   "note": "JSON ok",
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Світ",
+   "name": "ReliefWeb (ООН)",
+   "url": "https://api.reliefweb.int/v1/reports?appname=nakypilo&query[value]=Kharkiv&limit=5",
+   "status": 410,
+   "final_url": "https://api.reliefweb.int/v1/reports?appname=nakypilo&query%5Bvalue%5D=Kharkiv&limit=5",
+   "kb": 0,
+   "seconds": 0.2,
+   "blocked_page": false,
+   "note": "JSON ok",
+   "ok": false,
+   "robots_allows": false
+  },
+  {
+   "group": "Фактчек",
+   "name": "StopFake",
+   "url": "https://www.stopfake.org/uk/",
+   "status": 200,
+   "final_url": "https://www.stopfake.org/uk/",
+   "kb": 157,
+   "seconds": 0.3,
+   "blocked_page": false,
+   "title": "StopFake | Боротьба з неправдивою інформацією щодо подій в Україні",
+   "rss": [
+    "https://www.stopfake.org/uk/feed/",
+    "https://www.stopfake.org/uk/comments/feed/"
+   ],
+   "telegram_links": [
+    "https://t.me/StopFake",
+    "https://t.me/StopFakeUkraine_bot"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Фактчек",
+   "name": "VoxCheck",
+   "url": "https://voxukraine.org/voxcheck",
+   "status": 200,
+   "final_url": "https://voxukraine.org/voxcheck",
+   "kb": 99,
+   "seconds": 0.8,
+   "blocked_page": false,
+   "title": "VoxCheck | Вокс Україна",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/vox_ukraine"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Фактчек",
+   "name": "Детектор медіа",
+   "url": "https://detector.media/",
+   "status": 200,
+   "final_url": "https://detector.media/",
+   "kb": 197,
+   "seconds": 0.6,
+   "blocked_page": false,
+   "title": "Детектор медіа",
+   "rss": [
+    "https://detector.media/rss/"
+   ],
+   "telegram_links": [
+    "https://t.me/detector_media"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Фактчек",
+   "name": "Центр протидії дезінформації",
+   "url": "https://cpd.gov.ua/",
+   "status": 200,
+   "final_url": "https://cpd.gov.ua/",
+   "kb": 850,
+   "seconds": 1.1,
+   "blocked_page": false,
+   "title": "Центр протидії дезінформації | Головна сторінка",
+   "rss": [
+    "https://cpd.gov.ua/feed/"
+   ],
+   "telegram_links": [
+    "https://t.me/CenterCounteringDisinformation"
+   ],
+   "ok": true,
+   "robots_allows": false
+  },
+  {
+   "group": "Telegram",
+   "name": "Олег Синєгубов (ОВА)",
+   "url": "https://t.me/s/synegubov",
+   "status": 200,
+   "final_url": "https://t.me/s/synegubov",
+   "kb": 80,
+   "seconds": 0.6,
+   "blocked_page": false,
+   "title": "Олег Синєгубов, начальник Харківської ОДА – Telegram",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/synegubov"
+   ],
+   "note": "останній пост: 2026-12-09T16:04:34+00:00",
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Події",
+   "name": "Театр «Березіль»",
+   "url": "https://berezil.ua/",
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='berezil.ua', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPS",
+   "seconds": 0.1,
+   "robots_allows": true
+  },
+  {
+   "group": "Події",
+   "name": "Оперний театр (ХНАТОБ)",
+   "url": "https://hatob.com.ua/",
+   "ok": false,
+   "error": "ConnectionError: HTTPSConnectionPool(host='hatob.com.ua', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTP",
+   "seconds": 0.6,
+   "robots_allows": true
+  },
+  {
+   "group": "Події",
+   "name": "Харківська філармонія",
+   "url": "https://filarmonia.kh.ua/",
+   "status": 200,
+   "final_url": "https://filarmonia.kh.ua/",
+   "kb": 55,
+   "seconds": 1.6,
+   "blocked_page": false,
+   "title": "Харківська філармонія - афіша, концерти, репертуар",
+   "rss": [
+    "https://filarmonia.kh.ua/feed/",
+    "https://filarmonia.kh.ua/comments/feed/"
+   ],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Події",
+   "name": "Karabas — Харків",
+   "url": "https://kharkiv.karabas.com/",
+   "status": 200,
+   "final_url": "https://kharkiv.karabas.com/",
+   "kb": 950,
+   "seconds": 2.2,
+   "blocked_page": false,
+   "title": "2026-2027 в Харкові- купити квитки на заходи онлайн на KARABAS",
+   "rss": [],
+   "telegram_links": [
+    "https://t.me/karabascom"
+   ],
+   "ok": true,
+   "robots_allows": true
+  },
+  {
+   "group": "Події",
+   "name": "Concert.ua — Харків",
+   "url": "https://concert.ua/uk/catalog/kharkiv",
+   "status": 403,
+   "final_url": "https://concert.ua/uk/catalog/kharkiv",
+   "kb": 5,
+   "seconds": 0.1,
+   "blocked_page": true,
+   "title": "Just a moment...",
+   "rss": [],
+   "telegram_links": [],
+   "ok": false,
+   "robots_allows": true
+  },
+  {
+   "group": "Спорт",
+   "name": "УПЛ",
+   "url": "https://upl.ua/",
+   "status": 200,
+   "final_url": "https://upl.ua/ua",
+   "kb": 86,
+   "seconds": 1.8,
+   "blocked_page": false,
+   "title": "Українська Премʼєр-Ліга | Офіційний сайт УПЛ - upl.ua",
+   "rss": [
+    "https://upl.ua/ua/rss"
+   ],
+   "telegram_links": [],
+   "ok": true,
+   "robots_allows": true
+  }
+ ]
+}
