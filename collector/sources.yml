@@ -31,7 +31,7 @@ sources:
   - {group: Медіа Харків, name: "Objectiv", kind: rss, url: "https://www.objectiv.tv/uk/feed/"}
   - {group: Медіа Харків, name: "Status Quo", kind: list, url: "https://www.sq.com.ua/ukr/", pattern: "/ukr/(novini|korisno_znati|statti|blogi)/\\d\\d\\.\\d\\d\\.\\d{4}/"}
   - {group: Медіа Харків, name: "Люк — новини", kind: list, url: "https://lyuk.media/news/", pattern: "lyuk\\.media/(news|city|people)/[a-z0-9-]+/?$"}
-  - {group: Медіа Харків, name: "Думка", kind: list, url: "https://dumka.media/", pattern: "dumka\\.media/.+/.+"}
+  - {group: Медіа Харків, name: "Думка", kind: list, url: "https://dumka.media/ukr/news", pattern: "dumka\\.media/ukr/[a-z_]+/\\d{8,}-"}
   - {group: Медіа Харків, name: "Gwara Media", kind: list, url: "https://gwaramedia.com/", pattern: "gwaramedia\\.com/[a-z0-9-]{15,}/?$"}
   - {group: Медіа Харків, name: "Накипіло (для позначок ✅)", kind: rss, url: "https://nakypilo.ua/feed/"}
 
@@ -60,6 +60,23 @@ sources:
   - {group: Фактчек, name: "StopFake", kind: rss, url: "https://www.stopfake.org/uk/feed/", filter: true}
   - {group: Фактчек, name: "Детектор медіа", kind: rss, url: "https://detector.media/rss/", filter: true}
   - {group: Фактчек, name: "VoxCheck", kind: list, url: "https://voxukraine.org/voxcheck", pattern: "voxukraine\\.org/.{20,}", filter: true}
+
+  # --- Наука ---
+  - {group: Наука, name: "ХПІ", kind: rss, url: "https://www.kpi.kharkov.ua/ukr/feed/"}
+  - {group: Наука, name: "ХПІ (Telegram)", kind: telegram, channel: NTU_KhPI_press}
+  - {group: Наука, name: "Каразінський університет", kind: list, url: "https://karazin.ua/news/", pattern: "karazin\\.ua/news/[a-z0-9-]{20,}/?$"}
+  - {group: Наука, name: "Каразінський університет (Telegram)", kind: telegram, channel: karazinuniver1804}
+  - {group: Наука, name: "ННЦ ХФТІ", kind: rss, url: "https://kipt.kharkov.ua/rss.xml"}
+  - {group: Наука, name: "НАН України", kind: list, url: "https://www.nas.gov.ua/news", pattern: "nas\\.gov\\.ua/news/[a-z0-9-]{20,}", filter: true}
+  - {group: Наука, name: "Куншт", kind: rss, url: "https://www.kunsht.com.ua/feed", filter: true}
+
+  # --- Культура ---
+  - {group: Культура, name: "Читомо", kind: rss, url: "https://chytomo.com/feed/", filter: true}
+  - {group: Культура, name: "Мінкульт", kind: list, url: "https://mincult.gov.ua/news/", pattern: "mincult\\.gov\\.ua/news/[a-z0-9-]{20,}/?$", filter: true}
+  - {group: Культура, name: "Мінкульт (Telegram)", kind: telegram, channel: mcscukraine, filter: true}
+  - {group: Культура, name: "Український культурний фонд", kind: list, url: "https://ucf.in.ua/news", pattern: "ucf\\.in\\.ua/news/[a-z0-9-]+$", filter: true}
+  # Публічні сторінки культурних діячів та інституцій (додайте назву каналу після t.me/ і приберіть «#»):
+  # - {group: Культура, name: "ІМ'Я (Telegram)", kind: telegram, channel: НАЗВА}
 
   # --- Події й спорт ---
   - {group: Події, name: "Люк — афіша", kind: list, url: "https://lyuk.media/lyuk-announcements/", pattern: "/announcements/[a-z0-9-]+/?$", keep_days: 90}
