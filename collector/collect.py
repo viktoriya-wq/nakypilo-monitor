@@ -257,7 +257,10 @@ def do_prozorro():
         f = []
         amt = t["amount"] or 0
         if amt >= 1_000_000: f.append("≥1 млн")
-        if t["method"] in ("negotiation", "negotiation.quick", "reporting") and amt >= 500_000: f.append("без конкурсу")
+        # тепло, газ, вода, електроенергія, пошта — зазвичай монопольні постачальники, не позначаємо
+        utility = (t["cpv"] or "")[:4] in ("0932", "0912", "6510", "0931", "6411", "2241")
+        if t["method"] in ("negotiation", "negotiation.quick", "reporting") and amt >= 500_000 and not utility: f.append("без конкурсу")
+        if t["method"] == "reporting" and 90_000 <= amt < 100_000: f.append("прямий договір під поріг 100 тис.")
         if RISK_WORDS.search(t["title"]): f.append("тема ризику")
         same = [x for x in by_key[(t["edrpou"], (t["cpv"] or "")[:5])] if x != t["tenderID"]]
         if same and amt >= 200_000: f.append("повтор за 7 днів: " + ", ".join(same[:3]))
