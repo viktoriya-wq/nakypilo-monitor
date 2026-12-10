@@ -285,20 +285,30 @@ def do_calendar():
             wt = get(url).json()["parse"]["wikitext"]
         except Exception:
             continue
-        section, entries = "", []
+        top, sub, entries = "", "", []
         for line in wt.splitlines():
-            m = re.match(r"^==+\s*(.+?)\s*==+", line)
+            m = re.match(r"^(=+)\s*(.+?)\s*=+\s*$", line)
             if m:
-                section = m.group(1)
+                title = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", m.group(2))
+                if len(m.group(1)) == 2:
+                    top, sub = title, ""
+                else:
+                    sub = title
                 continue
             if not line.startswith("*"):
                 continue
             text = re.sub(r"<ref[^>]*?/>|<ref.*?</ref>", "", line.lstrip("* "))
+            text = re.sub(r"\{\{(?:прапор|ПрапорТекст|прапорТекст|flag|UNO)[^}]*\}\}", "", text, flags=re.I)
             text = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text)
-            text = re.sub(r"\{\{.*?\}\}", "", text).replace(APOS + "'", "").replace(APOS, "").strip()
-            holiday = re.search(r"свят|пам.ятн", section, re.I)
-            if holiday or KW.search(text):
-                entries.append({"section": section, "text": text[:400]})
+            text = re.sub(r"\{\{.*?\}\}", "", text)
+            text = re.sub(r"<[^>]+>", "", text).replace("&nbsp;", " ").replace(APOS + "'", "").replace(APOS, "")
+            text = re.sub(r"\s+", " ", text).strip(" :;")
+            if re.search(r"свят|пам.ятн", top, re.I):
+                # лише міжнародні дні та українські дати, без релігійних і чужих національних
+                if sub.startswith("Міжнародн") or "Україн" in text:
+                    entries.append({"section": "Свята і пам'ятні дні", "text": text[:400]})
+            elif top in ("Події", "Народились", "Померли") and KW.search(text):
+                entries.append({"section": top, "text": text[:400]})
         out.append({"date": d.isoformat(), "source": f"https://uk.wikipedia.org/wiki/{page}", "entries": entries[:60]})
     json.dump({"updated": iso(NOW), "days": out}, open(os.path.join(OUT, "calendar.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     return sum(len(x["entries"]) for x in out)
