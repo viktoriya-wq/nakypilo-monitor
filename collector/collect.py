@@ -297,6 +297,7 @@ def do_calendar():
                 continue
             if not line.startswith("*"):
                 continue
+            is_ukr = bool(re.search(r"\{\{UKR\}\}|Україн", line))
             text = re.sub(r"<ref[^>]*?/>|<ref.*?</ref>", "", line.lstrip("* "))
             text = re.sub(r"\{\{(?:прапор|ПрапорТекст|прапорТекст|flag|UNO)[^}]*\}\}", "", text, flags=re.I)
             text = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text)
@@ -305,7 +306,7 @@ def do_calendar():
             text = re.sub(r"\s+", " ", text).strip(" :;")
             if re.search(r"свят|пам.ятн", top, re.I):
                 # лише міжнародні дні та українські дати, без релігійних і чужих національних
-                if sub.startswith("Міжнародн") or "Україн" in text:
+                if sub.startswith("Міжнародн") or is_ukr:
                     entries.append({"section": "Свята і пам'ятні дні", "text": text[:400]})
             elif top in ("Події", "Народились", "Померли") and KW.search(text):
                 entries.append({"section": top, "text": text[:400]})
