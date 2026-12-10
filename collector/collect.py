@@ -269,6 +269,40 @@ def do_prozorro():
               open(os.path.join(OUT, "prozorro.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     return fetched
 
+
+# ---------- Календар: сторінки днів в українській Вікіпедії ----------
+MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"]
+APOS = "'" * 2
+
+def do_calendar():
+    kyiv = timezone(timedelta(hours=2))
+    out = []
+    for k in range(0, 8):
+        d = (NOW.astimezone(kyiv) + timedelta(days=k)).date()
+        page = f"{d.day}_{MONTHS[d.month - 1]}"
+        url = f"https://uk.wikipedia.org/w/api.php?action=parse&page={requests.utils.quote(page)}&prop=wikitext&format=json&formatversion=2"
+        try:
+            wt = get(url).json()["parse"]["wikitext"]
+        except Exception:
+            continue
+        section, entries = "", []
+        for line in wt.splitlines():
+            m = re.match(r"^==+\s*(.+?)\s*==+", line)
+            if m:
+                section = m.group(1)
+                continue
+            if not line.startswith("*"):
+                continue
+            text = re.sub(r"<ref[^>]*?/>|<ref.*?</ref>", "", line.lstrip("* "))
+            text = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text)
+            text = re.sub(r"\{\{.*?\}\}", "", text).replace(APOS + "'", "").replace(APOS, "").strip()
+            holiday = re.search(r"свят|пам.ятн", section, re.I)
+            if holiday or KW.search(text):
+                entries.append({"section": section, "text": text[:400]})
+        out.append({"date": d.isoformat(), "source": f"https://uk.wikipedia.org/wiki/{page}", "entries": entries[:60]})
+    json.dump({"updated": iso(NOW), "days": out}, open(os.path.join(OUT, "calendar.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    return sum(len(x["entries"]) for x in out)
+
 # ---------- запуск ----------
 for src in cfg["sources"]:
     t0 = time.time()
@@ -282,6 +316,14 @@ for src in cfg["sources"]:
         health.append({"source": src["name"], "ok": True, "new": n, "sec": round(time.time() - t0)})
     except Exception as e:
         health.append({"source": src["name"], "ok": False, "error": f"{type(e).__name__}: {str(e)[:150]}"})
+if NOW.hour < 6 or not os.path.exists(os.path.join(PREV, "calendar.json")):
+    try:
+        health.append({"source": "Календар (Вікіпедія)", "ok": True, "new": do_calendar()})
+    except Exception as e:
+        health.append({"source": "Календар (Вікіпедія)", "ok": False, "error": f"{type(e).__name__}: {str(e)[:150]}"})
+else:
+    import shutil
+    shutil.copy(os.path.join(PREV, "calendar.json"), os.path.join(OUT, "calendar.json"))
 try:
     n = do_prozorro()
     health.append({"source": "Prozorro", "ok": True, "new": n})
