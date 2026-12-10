@@ -37,7 +37,7 @@ sources:
 
   # --- Загальнонаціональні медіа (лише про Харківщину) ---
   - {group: Медіа Україна, name: "NGL.media (Telegram)", kind: telegram, channel: NGLmedia, filter: true}
-  - {group: Медіа Україна, name: "Укрінформ — Харківщина", kind: rss, url: "https://www.ukrinform.ua/rss/tag-harkivsina"}
+  - {group: Медіа Україна, name: "Укрінформ — Харківщина", kind: list, url: "https://www.ukrinform.ua/tag-harkivsina", pattern: "/rubric-[a-z-]+/\\d+-"}
   - {group: Медіа Україна, name: "Українська правда", kind: list, url: "https://www.pravda.com.ua/news/", pattern: "/news/\\d{4}/\\d\\d/\\d\\d/\\d+", filter: true, title_filter: true}
   - {group: Медіа Україна, name: "hromadske", kind: list, url: "https://hromadske.ua/", pattern: "hromadske\\.ua/.+/\\d+-", filter: true, title_filter: true}
   - {group: Медіа Україна, name: "ZN.UA", kind: rss, url: "https://zn.ua/ukr/rss/full/", filter: true}
@@ -62,6 +62,6 @@ sources:
   - {group: Фактчек, name: "VoxCheck", kind: list, url: "https://voxukraine.org/voxcheck", pattern: "voxukraine\\.org/.{20,}", filter: true}
 
   # --- Події й спорт ---
-  - {group: Події, name: "Люк — афіша", kind: list, url: "https://lyuk.media/lyuk-announcements/", pattern: "/announcements/[a-z0-9-]+/?$", keep_days: 14}
+  - {group: Події, name: "Люк — афіша", kind: list, url: "https://lyuk.media/lyuk-announcements/", pattern: "/announcements/[a-z0-9-]+/?$", keep_days: 90}
   - {group: Події, name: "Харківська філармонія", kind: rss, url: "https://filarmonia.kh.ua/feed/", keep_days: 14}
   - {group: Спорт, name: "УПЛ", kind: rss, url: "https://upl.ua/ua/rss", filter: true}
