@@ -32,7 +32,7 @@ jobs:
       - name: Завантажити попередні дані
         run: |
           mkdir -p prev
-          for f in items.json prozorro.json state.json; do
+          for f in items.json prozorro.json state.json calendar.json; do
             curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/data/$f" -o "prev/$f" || true
           done
 
