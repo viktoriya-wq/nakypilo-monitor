@@ -20,7 +20,7 @@ KEEP = timedelta(hours=72)
 os.makedirs(OUT, exist_ok=True)
 
 cfg = yaml.safe_load(open(os.path.join(os.path.dirname(__file__), "sources.yml"), encoding="utf-8"))
-KW = re.compile("|".join(cfg["keywords"]), re.I)
+KW = re.compile(r"(?<![\w’'])(?:" + "|".join(cfg["keywords"]) + ")", re.I)
 
 def load(name, default):
     try:
@@ -29,6 +29,9 @@ def load(name, default):
         return default
 
 items = {i["url"]: i for i in load("items.json", {"items": []})["items"]}
+# прибираємо сторінки-рубрики, що потрапили раніше (URL не відповідає шаблону статті джерела)
+_pat = {s["name"]: re.compile(s["pattern"]) for s in cfg["sources"] if s.get("kind") == "list" and s.get("pattern")}
+items = {u: i for u, i in items.items() if i.get("source") not in _pat or _pat[i["source"]].search(u)}
 state = load("state.json", {})
 health = []
 
@@ -156,7 +159,7 @@ def do_list(src):
         if u in items or n >= 15:
             continue
         x = extract(u)
-        if not x or len(x["text"]) < 150:
+        if not x or len(x["text"]) < 150 or len((x["title"] or label).strip()) < 15:
             continue
         p = parse_dt(x["published"])
         if p and NOW - p > KEEP and not src.get("keep_days"):
@@ -187,7 +190,13 @@ def do_telegram(src):
 
 def do_gdelt(src):
     q = requests.utils.quote(src["query"])
-    r = get(f"https://api.gdeltproject.org/api/v2/doc/doc?query={q}%20sourcelang:english&mode=artlist&maxrecords=75&format=json&timespan=1d&sort=datedesc")
+    api = f"https://api.gdeltproject.org/api/v2/doc/doc?query={q}%20sourcelang:english&mode=artlist&maxrecords=75&format=json&timespan=1d&sort=datedesc"
+    r = get(api)
+    for k in range(3):  # GDELT часто відповідає 429 — чекаємо й пробуємо ще
+        if r.status_code != 429 and r.text.strip().startswith("{"):
+            break
+        time.sleep(15 * (k + 1)); r = get(api)
+    r.raise_for_status()
     n = 0
     for a in (r.json().get("articles") or []):
         pub = None
@@ -349,13 +358,30 @@ def fresh(i):
     return NOW - p <= timedelta(days=i.get("keep_days", 0)) or NOW - p <= KEEP
 keep = sorted([i for i in items.values() if fresh(i)], key=lambda i: i.get("published") or i["first_seen"], reverse=True)
 json.dump({"updated": iso(NOW), "items": keep}, open(os.path.join(OUT, "items.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+# «Тиша»: джерело формально спрацювало, але за 72 год не дало жодного матеріалу
+by_src = {}
+for i in keep:
+    by_src.setdefault(i["source"], []).append(i)
+quiet_ok = {s["name"] for s in cfg["sources"] if s.get("quiet_ok")}
+for h in health:
+    got = by_src.get(h["source"], [])
+    if h["source"] in ("Календар (Вікіпедія)", "Prozorro"):
+        continue
+    h["items_72h"] = len(got)
+    h["last_item"] = max((i.get("published") or i["first_seen"] for i in got), default=None)
+    h["short_texts"] = sum(1 for i in got if len(i.get("text") or "") < 400)
+    if h.get("ok") and not got and h["source"] not in quiet_ok:
+        h["warning"] = "мовчить 72 год — перевірте стрічку або фільтр"
+    elif got and h["short_texts"] / len(got) > 0.7 and h["source"] and "Telegram" not in h["source"]:
+        h["warning"] = "у більшості матеріалів лише анонс — повний текст не витягується"
 json.dump(state, open(os.path.join(OUT, "state.json"), "w"))
 json.dump({"updated": iso(NOW), "sources": health}, open(os.path.join(OUT, "health.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 kyiv = timezone(timedelta(hours=2))
 L = [f"# Зібрано {NOW.astimezone(kyiv):%d.%m.%Y %H:%M} (Київ, UTC+2)", "",
      f"Матеріалів за 72 год: {len(keep)}. Джерела з помилкою: " +
-     (", ".join(h["source"] for h in health if not h["ok"]) or "немає"), ""]
+     (", ".join(h["source"] for h in health if not h["ok"]) or "немає"),
+     "Попередження: " + ("; ".join(f"{h['source']} — {h['warning']}" for h in health if h.get("warning")) or "немає"), ""]
 cur = None
 for i in sorted(keep, key=lambda i: (i["group"], i.get("published") or "")):
     if i["group"] != cur:
