@@ -105,7 +105,7 @@ jobs:
             ("Події", "Karabas — Харків", "https://kharkiv.karabas.com/"),
             ("Події", "Concert.ua — Харків", "https://concert.ua/uk/catalog/kharkiv"),
             ("Спорт", "УПЛ", "https://upl.ua/"),
-                        # НОВЕ: офіційні сайти, на яких шукаємо посилання на їхні Telegram-канали
+            # НОВЕ: офіційні сайти, на яких шукаємо посилання на їхні Telegram-канали
             ("Війна", "Міноборони", "https://www.mil.gov.ua/"),
             ("Війна", "Мінветеранів", "https://mva.gov.ua/"),
             ("Війна", "Коордштаб з питань полонених", "https://koordshtab.gov.ua/"),
