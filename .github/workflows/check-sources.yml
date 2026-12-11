@@ -105,6 +105,24 @@ jobs:
             ("Події", "Karabas — Харків", "https://kharkiv.karabas.com/"),
             ("Події", "Concert.ua — Харків", "https://concert.ua/uk/catalog/kharkiv"),
             ("Спорт", "УПЛ", "https://upl.ua/"),
+                        # НОВЕ: офіційні сайти, на яких шукаємо посилання на їхні Telegram-канали
+            ("Війна", "Міноборони", "https://www.mil.gov.ua/"),
+            ("Війна", "Мінветеранів", "https://mva.gov.ua/"),
+            ("Війна", "Коордштаб з питань полонених", "https://koordshtab.gov.ua/"),
+            ("Війна", "Brave1", "https://brave1.gov.ua/"),
+            ("Війна", "3 ОШБр", "https://ab3.army/"),
+            ("Війна", "Національна гвардія", "https://ngu.gov.ua/"),
+            ("Соціальне", "Харківобленерго", "https://www.oblenergo.kharkov.ua/"),
+            ("Соціальне", "Харківводоканал", "https://vodokanal.kharkov.ua/"),
+            ("Соціальне", "Харківський метрополітен", "https://www.metro.kharkov.ua/"),
+            ("Соціальне", "ДСНС Харківщини", "https://kh.dsns.gov.ua/"),
+            ("Наука", "ХАІ", "https://khai.edu/"),
+            ("Наука", "ХНУРЕ", "https://nure.ua/"),
+            ("Наука", "Харківський IT-кластер", "https://it-kharkiv.com/"),
+            ("Культура", "Літературний музей", "https://litmuseum.org.ua/"),
+            ("Культура", "ЄрміловЦентр", "https://yermilovcentre.org/"),
+            ("Медіа Харків", "МедіаПорт", "https://www.mediaport.ua/"),
+            ("Влада", "Харківський антикорупційний центр", "https://anticor-kharkiv.org/our-work/?our-work-type=news"),
           ]
 
           rp_cache = {}
