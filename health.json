@@ -1,0 +1,646 @@
+{
+ "updated": "2026-12-12T19:22+00:00",
+ "sources": [
+  {
+   "source": "Харківська ОВА",
+   "ok": true,
+   "new": 0,
+   "sec": 22,
+   "items_72h": 16,
+   "last_item": "2026-12-10T22:00+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Харківська ОВА (Telegram)",
+   "ok": true,
+   "new": 7,
+   "sec": 2,
+   "items_72h": 21,
+   "last_item": "2026-12-12T16:48+00:00",
+   "short_texts": 6
+  },
+  {
+   "source": "Олег Синєгубов (Telegram)",
+   "ok": true,
+   "new": 8,
+   "sec": 1,
+   "items_72h": 17,
+   "last_item": "2026-12-12T16:47+00:00",
+   "short_texts": 5
+  },
+  {
+   "source": "Верховна Рада (Telegram)",
+   "ok": true,
+   "new": 9,
+   "sec": 1,
+   "items_72h": 20,
+   "last_item": "2026-12-12T14:04+00:00",
+   "short_texts": 8
+  },
+  {
+   "source": "Кабмін",
+   "ok": true,
+   "new": 0,
+   "sec": 3,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "Держаудитслужба",
+   "ok": true,
+   "new": 0,
+   "sec": 2,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "Рахункова палата",
+   "ok": true,
+   "new": 0,
+   "sec": 2,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "ВАКС",
+   "ok": true,
+   "new": 0,
+   "sec": 3,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "Ігор Терехов (Telegram)",
+   "ok": true,
+   "new": 4,
+   "sec": 1,
+   "items_72h": 4,
+   "last_item": "2026-12-11T19:00+00:00",
+   "short_texts": 3
+  },
+  {
+   "source": "Харківська міськрада (Telegram)",
+   "ok": true,
+   "new": 6,
+   "sec": 1,
+   "items_72h": 28,
+   "last_item": "2026-12-12T15:03+00:00",
+   "short_texts": 10
+  },
+  {
+   "source": "МОЗ (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "Генштаб ЗСУ (Telegram)",
+   "ok": true,
+   "new": 5,
+   "sec": 1,
+   "items_72h": 7,
+   "last_item": "2026-12-12T06:03+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Сухопутні війська (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 2,
+   "last_item": "2026-12-11T10:03+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Поліція Харківщини (Telegram)",
+   "ok": true,
+   "new": 8,
+   "sec": 1,
+   "items_72h": 31,
+   "last_item": "2026-12-12T13:59+00:00",
+   "short_texts": 4
+  },
+  {
+   "source": "Харківська обласна прокуратура",
+   "ok": false,
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://khar.gp.gov.ua/ua/news.html",
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "Офіс Генпрокурора (Telegram)",
+   "ok": true,
+   "new": 1,
+   "sec": 1,
+   "items_72h": 3,
+   "last_item": "2026-12-12T11:00+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Суспільне Харків",
+   "ok": true,
+   "new": 4,
+   "sec": 7,
+   "items_72h": 42,
+   "last_item": "2026-12-12T17:55+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Суспільне Харків (Telegram)",
+   "ok": true,
+   "new": 17,
+   "sec": 1,
+   "items_72h": 97,
+   "last_item": "2026-12-12T19:08+00:00",
+   "short_texts": 64
+  },
+  {
+   "source": "Objectiv",
+   "ok": true,
+   "new": 60,
+   "sec": 7,
+   "items_72h": 87,
+   "last_item": "2026-12-12T19:14+00:00",
+   "short_texts": 84,
+   "warning": "у більшості матеріалів лише анонс — повний текст не витягується"
+  },
+  {
+   "source": "Status Quo",
+   "ok": true,
+   "new": 0,
+   "sec": 47,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "Status Quo (Telegram)",
+   "ok": true,
+   "new": 19,
+   "sec": 1,
+   "items_72h": 39,
+   "last_item": "2026-12-12T14:47+00:00",
+   "short_texts": 28
+  },
+  {
+   "source": "Люк — новини",
+   "ok": true,
+   "new": 0,
+   "sec": 2,
+   "items_72h": 13,
+   "last_item": "2026-12-11T15:30+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Думка",
+   "ok": true,
+   "new": 0,
+   "sec": 13,
+   "items_72h": 116,
+   "last_item": "2026-12-11T22:00+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Gwara Media",
+   "ok": true,
+   "new": 0,
+   "sec": 43,
+   "items_72h": 41,
+   "last_item": "2026-12-12T14:45+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Накипіло (для позначок ✅)",
+   "ok": true,
+   "new": 10,
+   "sec": 2,
+   "items_72h": 27,
+   "last_item": "2026-12-12T15:43+00:00",
+   "short_texts": 1
+  },
+  {
+   "source": "NGL.media (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 1,
+   "last_item": "2026-12-10T16:26+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Укрінформ — Харківщина",
+   "ok": true,
+   "new": 0,
+   "sec": 2,
+   "items_72h": 64,
+   "last_item": "2026-12-11T07:23+00:00",
+   "short_texts": 1
+  },
+  {
+   "source": "Українська правда",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 1,
+   "last_item": "2026-12-11T22:00+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "hromadske",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "Українська правда (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "hromadske (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "Ліга",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "ZN.UA",
+   "ok": true,
+   "new": 0,
+   "sec": 2,
+   "items_72h": 38,
+   "last_item": "2026-12-12T12:55+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "NV",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 12,
+   "last_item": "2026-12-12T07:02+00:00",
+   "short_texts": 7
+  },
+  {
+   "source": "Слово і Діло",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 1,
+   "last_item": "2026-12-11T13:20+00:00",
+   "short_texts": 1,
+   "warning": "у більшості матеріалів лише анонс — повний текст не витягується"
+  },
+  {
+   "source": "Бабель (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 1,
+   "last_item": "2026-12-10T21:06+00:00",
+   "short_texts": 1
+  },
+  {
+   "source": "Бабель",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "Слідство.Інфо",
+   "ok": true,
+   "new": 1,
+   "sec": 3,
+   "items_72h": 2,
+   "last_item": "2026-12-11T11:25+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Bihus.Info",
+   "ok": true,
+   "new": 0,
+   "sec": 12,
+   "items_72h": 2,
+   "last_item": "2026-12-10T17:40+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Bihus.Info (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "Радіо Свобода (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 2,
+   "last_item": "2026-12-10T18:59+00:00",
+   "short_texts": 1
+  },
+  {
+   "source": "Kyiv Independent",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "The Guardian — Ukraine",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "Kyiv Independent (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "BBC News Україна (Telegram)",
+   "ok": true,
+   "new": 1,
+   "sec": 1,
+   "items_72h": 1,
+   "last_item": "2026-12-11T06:24+00:00",
+   "short_texts": 1
+  },
+  {
+   "source": "DW українською (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 2,
+   "last_item": "2026-12-11T12:31+00:00",
+   "short_texts": 1
+  },
+  {
+   "source": "BBC News Україна",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 1,
+   "last_item": "2026-12-10T22:00+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "DW українською",
+   "ok": true,
+   "new": 0,
+   "sec": 2,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "GDELT (світові медіа про Харків)",
+   "ok": false,
+   "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.gdeltproject.org/api/v2/doc/doc?query=%28Kharkiv%20OR%20Kharkov%20OR%20Izium%20OR%20Kupiansk%",
+   "items_72h": 2,
+   "last_item": "2026-12-09T23:45+00:00",
+   "short_texts": 2,
+   "warning": "у більшості матеріалів лише анонс — повний текст не витягується"
+  },
+  {
+   "source": "StopFake",
+   "ok": true,
+   "new": 0,
+   "sec": 3,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "Детектор медіа",
+   "ok": true,
+   "new": 1,
+   "sec": 1,
+   "items_72h": 2,
+   "last_item": "2026-12-12T11:52+00:00",
+   "short_texts": 2,
+   "warning": "у більшості матеріалів лише анонс — повний текст не витягується"
+  },
+  {
+   "source": "Центр протидії дезінформації (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "VoxCheck",
+   "ok": true,
+   "new": 0,
+   "sec": 47,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "ХПІ",
+   "ok": true,
+   "new": 1,
+   "sec": 3,
+   "items_72h": 1,
+   "last_item": "2026-12-12T04:30+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "ХПІ (Telegram)",
+   "ok": true,
+   "new": 6,
+   "sec": 1,
+   "items_72h": 6,
+   "last_item": "2026-12-12T06:31+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Каразінський університет",
+   "ok": true,
+   "new": 0,
+   "sec": 10,
+   "items_72h": 7,
+   "last_item": "2026-12-10T22:00+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Каразінський університет (Telegram)",
+   "ok": true,
+   "new": 2,
+   "sec": 1,
+   "items_72h": 2,
+   "last_item": "2026-12-11T15:47+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "ННЦ ХФТІ",
+   "ok": true,
+   "new": 0,
+   "sec": 2,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "НАН України",
+   "ok": true,
+   "new": 0,
+   "sec": 38,
+   "items_72h": 3,
+   "last_item": "2026-12-10T22:00+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Куншт",
+   "ok": true,
+   "new": 0,
+   "sec": 2,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "Читомо",
+   "ok": true,
+   "new": 2,
+   "sec": 2,
+   "items_72h": 4,
+   "last_item": "2026-12-11T08:33+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Мінкульт",
+   "ok": true,
+   "new": 0,
+   "sec": 24,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "Мінкульт (Telegram)",
+   "ok": true,
+   "new": 0,
+   "sec": 1,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0,
+   "warning": "мовчить 72 год — перевірте стрічку або фільтр"
+  },
+  {
+   "source": "Український культурний фонд",
+   "ok": true,
+   "new": 0,
+   "sec": 15,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "Люк — афіша",
+   "ok": true,
+   "new": 5,
+   "sec": 9,
+   "items_72h": 36,
+   "last_item": "2026-12-12T10:40+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Харківська філармонія",
+   "ok": true,
+   "new": 0,
+   "sec": 3,
+   "items_72h": 0,
+   "last_item": null,
+   "short_texts": 0
+  },
+  {
+   "source": "УПЛ",
+   "ok": true,
+   "new": 2,
+   "sec": 2,
+   "items_72h": 5,
+   "last_item": "2026-12-12T10:53+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Харківський антикорупційний центр — новини",
+   "ok": true,
+   "new": 0,
+   "sec": 21,
+   "items_72h": 2,
+   "last_item": "2026-12-10T22:00+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Харківський антикорупційний центр — розслідування",
+   "ok": true,
+   "new": 0,
+   "sec": 23,
+   "items_72h": 1,
+   "last_item": "2026-12-11T22:00+00:00",
+   "short_texts": 0
+  },
+  {
+   "source": "Prozorro",
+   "ok": true,
+   "new": 3
+  }
+ ]
+}
